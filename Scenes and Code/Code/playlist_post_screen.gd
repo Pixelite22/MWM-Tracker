@@ -11,7 +11,7 @@ signal saved_playlist_show
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	icon_beat()
+	icon_beat() #called to keep the megamix heart beating
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -20,23 +20,23 @@ func _process(delta: float) -> void:
 		icon_beat()
 
 
-func _on_button_pressed() -> void:
+func _on_button_pressed() -> void: #called when the button is pressed
 	#print("Button Pressed") 
-	if playlist_entry.text != "":
-		var playlist_id_start = playlist_entry.text.find("list=") + 5 #
+	if playlist_entry.text != "": #as long as there is text in the entry box
+		var playlist_id_start = playlist_entry.text.find("list=") + 5 #find the tag showing where the playlist id is
 		#print(playlist_entry.text.substr(playlist_id_start))
-		if playlist_entry.text.contains("&"):
-			Global.playlist_id = playlist_entry.text.substr(playlist_id_start, playlist_entry.text.find("&"))
-		else:
-			Global.playlist_id = playlist_entry.text.substr(playlist_id_start)
+		if playlist_entry.text.contains("&"): #If it contains the tracker info
+			Global.playlist_id = playlist_entry.text.substr(playlist_id_start, playlist_entry.text.find("&")) #remove it and add it to the playlist
+		else: #otherwise
+			Global.playlist_id = playlist_entry.text.substr(playlist_id_start) #add it to the playlist
 		
-		Global.save_playlists(playlist_entry.text)
+		Global.save_playlists(playlist_entry.text) #Save the entered playlist to the save file
 		
 		#print(Global.load_playlists())
 		
 		#await icon_transed
 		
-		playlist_button_pressed.emit()
+		playlist_button_pressed.emit() #emit the signal that the button was pressed
 	else:
 		pass
 

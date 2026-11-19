@@ -32,7 +32,7 @@ func start_the_show():
 	await transition_animations.transition_hiding
 	
 	for child in get_children(): #for child nodes
-		if child is not TextureRect and child is not HTTPRequest and not child == transition_animations: #if the node isn't the background or the internet grabber
+		if not child.is_in_group("Background and Other"): #if the node isn't the background or the internet grabber
 			child.hide() #hide the child
 	loading_screen.show() #show the display screen
 	loading_screen.curr_state = loading_screen.load_states.values().pick_random()
@@ -49,7 +49,7 @@ func load_em_and_show_em():
 	await transition_animations.transition_hiding
 	
 	for child in get_children(): #for all child nodes
-		if child is not TextureRect and child is not HTTPRequest and not child == transition_animations: #if node isnt background or internet grabber
+		if child is not TextureRect and child is not HTTPRequest and not child == transition_animations and not child.is_in_group("Background and Other"): #if node isnt background or internet grabber
 			child.hide() #hide it
 	saved_playlist_screen.show() #show the saved playlist
 	screen_tracking = [saved_playlist_screen, playlist_post_screen]
@@ -71,16 +71,17 @@ func request_page():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if display_screen.visible:
-		screen_tracking = [display_screen, playlist_post_screen]
-	if Input.is_action_just_pressed("Backout"):
-		if screen_tracking[0] == display_screen:
-			for char in Global.char_dict:
-				Global.char_dict[char] = [0, 0, 0]
-		screen_tracking[1].show()
+	if display_screen.visible: #if we can see the display screen
+		screen_tracking = [display_screen, playlist_post_screen] #set up the screen tracking
+	if Input.is_action_just_pressed("Backout"): #if the back button is pressed
+		if screen_tracking[0] == display_screen: #If the screen is currently the display screen
+			for char in Global.char_dict: #Loop through the characters
+				Global.char_dict[char] = [0, 0, 0] #and set their song counts to 0
+		screen_tracking[1].show() #Show the previous screen
 		print("Screen: " + str(screen_tracking[1]) + " Now showing.  Screen: " + str(screen_tracking[0]) + " now hidden.")
-		screen_tracking[0].hide()
-		var temp = screen_tracking[1]
+		screen_tracking[0].hide() #Hide the current
+		#Swap the two screens
+		var temp = screen_tracking[1] 
 		screen_tracking[1] = screen_tracking[0]
 		screen_tracking[0] = screen_tracking[1]
 
@@ -128,42 +129,74 @@ func song_catcher():
 			musician_credit(description.substr(str_start + 10, str_end - (str_start + 10)), descrips["snippet"]["title"])
 
 func musician_credit(composer : String, song : String):
-	var seperators = [", ", " ft. ", " & "]
+	var seperators = [", ", " ft. ", " & "] #list of seperations used
 	var splits = 0
 	
 	var comps_available = {
 		#translated key : OG Key
 	}
-	for key in Global.composer_dict.keys():
-		comps_available.get_or_add(key.to_lower().replace(" ", ""), key)
+	for key in Global.composer_dict.keys(): #for each key in the global composer dict
+		comps_available.get_or_add(key.to_lower().replace(" ", ""), key) #add them to the comps available dictionary, removing capitals and spaces
+	
+	
 	
 	print("Musician: " + composer + " made it to the credit function")
 	
-	for sep in seperators:
-		if composer.contains(sep):
-			splits += composer.count(sep)
+	for sep in seperators: #For each kind of seperator
+		if (composer.contains(sep)) and (not composer == "CrunkJesus & NWG"): #If the current passed in composer has the seperator (excluding one specific pair)
+			splits += composer.count(sep) #increment the split var to the amount that appear
 			print("Musician contains " + sep + " " + str(splits) + " times!")
-			var comp_list = musician_split(composer, splits, sep)
-			for comp in comp_list:
-				musician_credit(comp, song)
-			return
+			var comp_list = musician_split(composer, splits, sep) #create a list of the represented composers after the split
+			for comp in comp_list: #and then iterate through  them
+				musician_credit(comp, song) #giving them the proper credit
+			return #end the function here
 	
-	print("Musician: " + composer + " should be valid")
+	#after checking and seeing there are no seperatons
+	var fixed_comp = musician_variant_catcher(composer) #set this var to the composer that had an issue, all detailed in the functon called
+	if fixed_comp is String: #if the returned value is a string
+		composer = fixed_comp #Set it to the composer for the rest of the code to look through
+	else: #If it isn't a string, this means it will be an array
+		for comp in fixed_comp: #for each composer in the array
+			musician_credit(comp, song) #give them credit individually
+		return #and end the function early
 	
-	if composer.to_lower().replace(" ", "") in comps_available.keys():
-		Global.composer_dict[comps_available[composer.to_lower().replace(" ", "")]].append(song)
-		Global.composer_times[comps_available[composer.to_lower().replace(" ", "")]] += 1
-	else:
-		Global.composer_dict.get_or_add(composer, [song])
-		Global.composer_times[composer] = 1
+	if composer.to_lower().replace(" ", "") in comps_available.keys(): #if the composer is in the keys available
+		if not song in Global.composer_dict[comps_available[composer.to_lower().replace(" ", "")]]: #if the song isn't in the composer dict
+			Global.composer_dict[comps_available[composer.to_lower().replace(" ", "")]].append(song) #Add it to the correct composer
+			Global.composer_times[comps_available[composer.to_lower().replace(" ", "")]] += 1 #increase the composer quantities
+	else: #if they aren't
+		Global.composer_dict.get_or_add(composer, [song]) #add the composer and their first song to the dictionary
+		Global.composer_times[composer] = 1 #and initialize the composer
 
+#Handles messups, name variations, and combo names aka Mayo getting creative
+func musician_variant_catcher(composer):
+	match composer:
+		#Name catch:
+		#	return newname
+		"Ore":
+			return "OreLover"
+		"lil gniRob":
+			return "gnirob"
+		"MaYosh":
+			return ["Mayo", "Yosh"]
+		"Weekyard":
+			return ["ieslarPKE", "theguy", "KidWhomHasAHat", "gnirob", "FenzoFRFR", "DiamondBrickZ"]
+		"R.A.M.":
+			return ["Mayo", "Some Random Account"]
+		"Anonymous":
+			return "Anonymous (Per Request)"
+		_:
+			return composer
+		
+
+#Split the musicians when there is more then one in a song
 func musician_split(composer : String, splits : int, sep_char : String):
 	var comp_list = []
-	for i in range(splits + 1):
-		comp_list.append(composer.substr(0, composer.find(sep_char)))
-		composer = composer.substr(composer.find(sep_char) + 2).lstrip("t. ").lstrip(" ")
+	for i in range(splits + 1): #For i in the amount of split characters found in the string
+		comp_list.append(composer.substr(0, composer.find(sep_char))) #add the first composer to the comp_list
+		composer = composer.substr(composer.find(sep_char) + 2).trim_prefix("t. ").lstrip(" ") #then set the composer to the remaining composers to continue the loop
 	
-	return comp_list
+	return comp_list #Return the list of seperated composers
 
 #One error is this won't catch collabs with unidentified characters (holy fuck scott the woz) having tony being a big example
 func misc_catcher(song_found, str_start, str_end, description, song_name):
@@ -263,12 +296,15 @@ func shows_over():
 
 func backstage_pass():
 	
-	if stats_screen.favs.size() > 1:
-		transition_animations.video_call("Split 1")
-		await transition_animations.transition_hiding
-	else:
-		match (stats_screen.favs[0][1] - stats_screen.runner_ups[0][1]):
-			1:
+	if stats_screen.favs.size() > 1: #if you have tying favorites
+		transition_animations.video_call("Split 1") #call the split desicion 1 vote video
+		await transition_animations.transition_hiding #await the signal that tells the program the video is hiding the screen
+	else: #otherwise
+		match (stats_screen.favs[0][1] - stats_screen.runner_ups[0][1]): #Check the distance in songs between your favorite and runner up
+			#Song difference between fav and runner-up:
+			#	call correct video
+			#	await the transition hiding signal
+			1: 
 				transition_animations.video_call("Split 1")
 				await transition_animations.transition_hiding
 			2:
@@ -283,14 +319,14 @@ func backstage_pass():
 			5:
 				transition_animations.video_call("Split 5")
 				await transition_animations.transition_hiding
-			var n when n > 5:
-				print("No Split decisions")
+			var n when n > 5: #or if it isn't close enough
+				print("No Split decisions") #print a no spit decision message
 	
 	
-	display_screen.hide()
-	stats_screen.show()
-	screen_tracking = [stats_screen, display_screen]
-	
+	display_screen.hide() #then hide the display
+	stats_screen.show() #and show the stats
+	screen_tracking = [stats_screen, display_screen] #and update screen tracking as needed
+
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:

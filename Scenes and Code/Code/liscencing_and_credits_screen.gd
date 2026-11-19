@@ -101,7 +101,7 @@ var stock_icon_cred_dict = {
 		"Tony Stark",
 		"Tyler & The Grinch",
 	],
-	"sunhatgirl" : [ #6
+	"aeiouko" : [ #6
 		"Bad Girlz",
 		"Heaven Ascension DIO",
 		"Hot Ones",
@@ -109,7 +109,7 @@ var stock_icon_cred_dict = {
 		"Rick Hentai",
 		"Snailiens",
 	],
-	"TVGhost" : [ #5
+	"TV Ghost" : [ #5
 		"Black Mamba Farquaad",
 		"Forum Freakshow",
 		"Painful Dreamers",
@@ -127,7 +127,7 @@ var stock_icon_cred_dict = {
 		"Head Chef Heavy",
 		"Scatman & Hatman",
 	],
-	"Speed Wielder" : [ #3
+	"Speed_Wielder" : [ #3
 		"Cadence",
 		"Lofi Girl",
 		"River City Girls",
@@ -203,11 +203,14 @@ var other_art_cred_dict = {
 	"5Kids" : [ #1
 		"Spinel Guest Art (Used in the Misc. Stock Icon)",
 	],
-	"Speed_Wielder" : [ #1... or like 5?
-		"All 5 versions of the Split Desicion Animations"
+	"Speed_Wielder" : [ #2... or like 6?
+		"All 5 versions of the Split Desicion Animations",
+		"Mashup Week Megamix Logo (Used as Misc. Nameplate)",
+		"Full Bracket Design"
 	],
 	"Rose Shrimp" : [ #1
 		"Lemon Demon (Pulled from Take Back The Hall Pt. 5 and was used in the Misc. Stock Icon)",
+		"Full Bracket Design"
 	],
 	"EvKem" : [ #1
 		"Manbo! (Pulled from Super Samba RPG and was Used in the Misc. Stock Icon)"
@@ -219,43 +222,118 @@ var other_art_cred_dict = {
 		"Character Nameplates",
 		"Background Image (Pulled from Bracket Winners Round 2 which credits practically everyone on the art team)"
 		],
-	}
+}
+
+var artist_cred_link = {
+	#Artist : link
+	"tvghost" : "https://x.com/TVGhost__",
+	"evkem" : "https://x.com/EvKemJams",
+	"5kids" : "https://x.com/Beat5Kids",
+	"roseshrimp" : "https://x.com/Rosello_shrimp",
+	"pokopakku" : "x.com/pokopakku",
+	"deadhand" : "https://x.com/DeadhandD",
+	"diamondbrickz" : "https://x.com/DiamondBrickZ",
+	"appo777yon" : "https://x.com/appo777yon",
+	"cinnamonspiders" : "https://x.com/CinnaSpiders",
+	"crackfrost" : "https://linktr.ee/crackfrost",
+	"fenzofrfr" : "https://bsky.app/profile/did:plc:kfmvsd7co2otnkpggbtzzl6n",
+	"speed_wielder" : "", #https://bsky.app/profile/did:plc:vdcvyaj4ixhnl3fi37ny74wv or https://x.com/Speed_Wielder
+	"teleportato" : "https://x.com/telepotato",
+	"lazerchicken" : "https://x.com/LazerChickenX",
+	"redheartpink" : "https://discord.com/channels/812489856038862888/823642849962491914/1532831615498059967",
+	"sunhatgirl" : "https://x.com/sunhatgirl",
+	"ms360" : "N/A", #I CAN'T FIND ANYTHING ON THEM
+	"coach" : "N/A", #I CAN'T FIND ANYTHING ON THEM
+	"parsee" : "N/A", #I CAN'T FIND ANYTHING ON THEM
+	"hughmann" : "https://x.com/HughMann33",
+	"theguy" : "https://www.youtube.com/channel/UCYI8yPBefQ9oiNcUzQRlPCQ",
+	"quack-sol" : "https://x.com/quackdashsol",
+	"aeiouko" : "https://x.com/sunhatgirl",
+	"autumn.left" : "https://x.com/_autumn_left",
+	"???" : "N/A",
+	"anonymous" : "N/A",
+}
 
 @onready var artist_credits_screen: Control = $"Artist Credits Screen"
 @onready var art_box_container: VBoxContainer = $"Artist Credits Screen/ScrollContainer/VBoxContainer"
 @onready var full_art_credits: Label = $"Artist Credits Screen/ScrollContainer/VBoxContainer/Full Art Credits"
 @onready var stock_icon_credits: Label = $"Artist Credits Screen/ScrollContainer/VBoxContainer/Stock Icon Credits"
 @onready var other_art_credits: Label = $"Artist Credits Screen/ScrollContainer/VBoxContainer/Other Art Credits"
+@onready var end_of_box: Label = $"Artist Credits Screen/ScrollContainer/VBoxContainer/End of box"
 
 
 func _ready() -> void:
-	take_a_bow(full_art_cred_dict)
-	take_a_bow(stock_icon_cred_dict)
-	take_a_bow(other_art_cred_dict)
-	
+#	take_a_bow(full_art_cred_dict)
+#	take_a_bow(stock_icon_cred_dict)
+#	take_a_bow(other_art_cred_dict)
+	print_credits()
 
 func print_credits():
-	print("Full Art Credits")
-	var cred_out : String
+	#Loop through the art dictionaries passing the person viewed each loop into the create_new_credit function
 	for cred in full_art_cred_dict.keys():
-		cred_out = "-" + cred + ": "
-		for art in full_art_cred_dict[cred]:
-			cred_out += art + ", "
-		print(cred_out.rstrip(", "))
-	print("\nStock Icon Credits")
+		create_new_credit(cred, "Full Art")
 	for cred in stock_icon_cred_dict.keys():
-		cred_out = "-" + cred + ": "
-		for art in stock_icon_cred_dict[cred]:
-			cred_out += art + ", "
-		print(cred_out.rstrip(", "))
-	print("\nOther Icon Credits")
+		create_new_credit(cred, "Stock Icon")
 	for cred in other_art_cred_dict.keys():
-		cred_out = "-" + cred + ": "
-		for art in other_art_cred_dict[cred]:
-			cred_out += art + ", "
-		print(cred_out.rstrip(", "))
+		create_new_credit(cred, "Other")
+	end_of_box.queue_free()
 
+var art_rep = []
+func create_new_credit(artist : String, type : String):
+#	print("Printing " + artist + " for their work in " + type)
+	var artist_link = LinkButton.new() 
+	var art_label = Label.new()
+	var arts = ""
+	var placement : int
+#	musician_label.autowrap_mode = 2
+	artist_link.add_theme_color_override("font_outline_color", Color.BLACK)
+	artist_link.add_theme_constant_override("outline_size", 10)
+	artist_link.add_theme_font_size_override("font_size", 36)
+	artist_link.text = artist + ": "
+	if artist.to_lower().replace(" ", "") in artist_cred_link.keys() and artist_cred_link[artist.to_lower().replace(" ", "")] != "N/A":
+		artist_link.uri = artist_cred_link[artist.to_lower().replace(" ", "")]
+		#print(artist + " uri successfully set as: " + artist_link.uri)
+	if artist.to_lower().replace(" ", "") in artist_cred_link.keys():
+		match type:
+			"Full Art":
+				if artist in full_art_cred_dict.keys():
+					for art in full_art_cred_dict[artist]:
+						
+						arts += " - " + art + "\n"
+					arts = arts.rstrip("\n") 
+					#print("They did: " + arts)
+					placement = stock_icon_credits.get_index()
+					#print(placement)
+			"Stock Icon":
+				if artist in stock_icon_cred_dict.keys():
+					for art in stock_icon_cred_dict[artist]:
+						arts +=  " - " + art + "\n"
+					arts = arts.rstrip("\n") 
+					#print("They did: " + arts)
+					placement = other_art_credits.get_index()
+					#print(placement)
+			"Other":
+				if artist in other_art_cred_dict.keys():
+					for art in other_art_cred_dict[artist]:
+						arts +=  " - " + art + "\n"
+					arts = arts.rstrip("\n") 
+					#print("They did: " + arts)
+					placement = end_of_box.get_index()
+					#print(placement)
+	
+	art_label.text = arts
+	art_label.autowrap_mode = 2
+	art_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	art_label.add_theme_constant_override("outline_size", 10)
+	art_label.add_theme_font_size_override("font_size", 27)
+	
+	art_box_container.add_child(art_label)
+	art_box_container.move_child(art_label, placement)
+	art_box_container.add_child(artist_link)
+	art_box_container.move_child(artist_link, placement)
 
+	
+	
 func take_a_bow(art_dict):
 	var label
 	var label_inst

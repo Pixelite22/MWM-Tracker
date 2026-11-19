@@ -35,86 +35,70 @@ func load_em_up():
 
 func release_da_buttons():
 	#print("RDB reached")
-	for playlist in Global.playlist_dict:
-		var new_button = Button.new()
+	for playlist in Global.playlist_dict: #For each playlist in the global playlist dictionary
+		var new_button = Button.new() #Create a new button
 		
-		if Global.playlist_dict[playlist] == "":
-			new_button.text = playlist
-		else:
-			new_button.text = Global.playlist_dict[playlist]
+		if Global.playlist_dict[playlist] == "": #If the assigned name is blank
+			new_button.text = playlist #Set the button text to the playlist link
+		else: #If it isnt blank
+			new_button.text = Global.playlist_dict[playlist] #Set the button text to the playlist name saved
+		#Connect the two signals, change the alignment, and set the minimum size, before adding the button to the dictionary to be refered to later
 		new_button.button_down.connect(button_down.bind(new_button, playlist))
 		new_button.button_up.connect(button_up.bind(new_button, playlist))
 		new_button.alignment = HORIZONTAL_ALIGNMENT_CENTER
 		new_button.custom_minimum_size = Vector2(444, 86)
 		button_dict.get_or_add(new_button, false)
 		
-		v_box_container.add_child(new_button)
+		v_box_container.add_child(new_button) #finally add the child to the container
 
 var curr_focused_button : Array
-func button_down(button, playlist):
+func button_down(button, playlist): #wheen the button is pressed, access this function
 	#print("Button Pushed Down")
-	button_dict[button] = true
-	button_edited = button
-	held_timer.wait_time = 1.5
+	button_dict[button] = true #set the button pressed in the dictionary
+	button_edited = button #Set the edited button to the current button for possible edits
+	held_timer.wait_time = 1.5 #And start the timer with 1.5 seconds on the clock
 	held_timer.start()
 	
-	curr_focused_button = [button, playlist]
+	curr_focused_button = [button, playlist] #set the current focused button and its corresponding playlist
 
-func button_up(button, playlist):
+func button_up(button, playlist): #when the button is released, this function is called
 	#print("Button let go")
-	button_dict[button] = false
-	held_timer.stop()
-	if not name_change_popup.visible:
-		imma_firin_my_playzar(playlist)
+	button_dict[button] = false #Set the button unpressed in the dictionary
+	held_timer.stop() #Stop the timer
+	if not name_change_popup.visible: #As long as the name change popup isn't visible
+		imma_firin_my_playzar(playlist) #move onto fetching the playlist
 
 
-func _on_timer_timeout() -> void:
+func _on_timer_timeout() -> void: #If the timer timesout before the button is released
 	#print("Button held")
-	for button in button_dict:
-		if button_dict[button]:
-			name_changer()
+	for button in button_dict: #find the button being held
+		if button_dict[button]: #if it exists in the dictionary
+			name_changer() #change it's name
 
 
 func imma_firin_my_playzar(playlist_link):
 	#print("BLARG")
-	var playlist_id_start = playlist_link.find("list=") + 5
-	if playlist_link.contains("&"):
-		Global.playlist_id = playlist_link.substr(playlist_id_start, playlist_link.find("&") - 1)
-	else:
-		Global.playlist_id = playlist_link.substr(playlist_id_start)
+	var playlist_id_start = playlist_link.find("list=") + 5#Target the start of the playlist link
+	if playlist_link.contains("&"): #If it contains & (aka the super duper epstien tracker)
+		Global.playlist_id = playlist_link.substr(playlist_id_start, playlist_link.find("&") - 1) #copy only the link and delete the rest
+	else: #otherwise
+		Global.playlist_id = playlist_link.substr(playlist_id_start) #Just copy the id link
 	
-	kick_it.emit()
+	kick_it.emit() #then emit the kick it signal for the rest of the program to handle
 
 func name_changer():
 	name_change_popup.show()
 
 
 
-func _on_save_button_pressed() -> void:
-#	curr_focused_button[0].text = name_change_text.text
-#	button_dict[curr_focused_button[0]] = name_change_text.text
-#	Global.playlist_dict[playlist] = name_change_text.text
-	#print("Save Button Pressed")
-	#if name_change_text.text != "" or name_change_text.text != name_change_text.placeholder_text:
-		#print("first if passed")
-	if button_edited != null:
-			#print("BUtton edited is" + button_edited.text)
-#			if (button_edited.text in Global.playlist_dict.values()) or button_edited.text in Global.playlist_dict.keys():
-#				print(button_edited.text + " found in the global dictionary!")
-#				for playlist in Global.playlist_dict:
-#					if playlist == button_edited.text or Global.playlist_dict[playlist] == button_edited.text:
-#						print("Found in loop!")
-#						Global.save_playlists(playlist, name_change_text.text)
-						
-				
-		for playlist in Global.playlist_dict:
-			if button_edited.text == playlist or button_edited.text == Global.playlist_dict[playlist]:
-				#print(button_edited.text + "matched")
-				#Global.playlist_dict[playlist] = name_change_text.text
-				Global.save_playlists(playlist, name_change_text.text)
-			else:
-				print("Playlist or playlist named: " + button_edited.text + " not found!")
+func _on_save_button_pressed() -> void: #When the name changer save button is pressed this is called
+	if button_edited != null: #If the button_edited variable isn't empty
+		for playlist in Global.playlist_dict: #Scrub the global playlist dictionary
+			if button_edited.text == playlist or button_edited.text == Global.playlist_dict[playlist]: #and if that button corresponds to the playlist in the current loop
+				Global.save_playlists(playlist, name_change_text.text) #Call the save function on the playlist, with the new nickname as the second variable
+			else: #otherwise
+				print("Playlist or playlist named: " + button_edited.text + " not found!") #print the debug message
 			
-		button_edited.text = name_change_text.text
-		name_change_text.text = ""
-		name_change_popup.hide()
+		button_edited.text = name_change_text.text #Then set the button's text to the text entered into the name_changer popup text field
+		name_change_text.text = "" #Then set the popup text to blank incase it is called again
+		name_change_popup.hide() #hide the popup

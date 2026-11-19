@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dc0ys13yxbpml" path="res://Scenes and Code/Code/Main.gd" id="1_st8tq"]
 [ext_resource type="Texture2D" uid="uid://qsjyvujpngg0" path="res://Assets/Arts/bracket_bg.png" id="2_7y8cd"]
 [ext_resource type="Script" uid="uid://deb8a5l7mtanf" path="res://Scenes and Code/Code/icon_container.gd" id="2_mvrhl"]
+[ext_resource type="Texture2D" uid="uid://ydwuxdqxwdyb" path="res://Assets/Arts/Other/bracket_bg_water.jpg" id="3_37lsf"]
 [ext_resource type="PackedScene" uid="uid://switmkn4wqyp" path="res://Scenes and Code/Scenes/playlist_post_screen.tscn" id="4_bdkiy"]
 [ext_resource type="PackedScene" uid="uid://gigcplmt0upt" path="res://Scenes and Code/Scenes/menu_screen.tscn" id="5_7njfj"]
 [ext_resource type="PackedScene" uid="uid://8ptrj5fbtp4w" path="res://Scenes and Code/Scenes/saved_playlist_screen.tscn" id="6_snpgs"]
@@ -20,16 +21,26 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_st8tq")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=461635673]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -152.0
-offset_right = 152.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1356984279 groups=["Background and Other"]]
+layer = -1
+
+[node name="TextureRect" type="Sprite2D" parent="CanvasLayer" unique_id=1410265668 groups=["Background and Other"]]
+position = Vector2(360, 644)
+scale = Vector2(0.703125, 2.2361112)
 texture = ExtResource("2_7y8cd")
+
+[node name="Parallax2D" type="Parallax2D" parent="CanvasLayer" unique_id=12447558 groups=["Background and Other"]]
+scroll_offset = Vector2(0, 740)
+repeat_size = Vector2(1020, 0)
+autoscroll = Vector2(50, 0)
+repeat_times = 10
+follow_viewport = false
+ignore_camera_scroll = true
+
+[node name="Water" type="Sprite2D" parent="CanvasLayer/Parallax2D" unique_id=1447381826 groups=["Background and Other"]]
+position = Vector2(360, 270.5)
+scale = Vector2(0.26666665, 0.6097285)
+texture = ExtResource("3_37lsf")
 
 [node name="Display Screen" type="Control" parent="." unique_id=259022269]
 visible = false
@@ -75,7 +86,7 @@ offset_bottom = -0.040000916
 grow_horizontal = 0
 text = "Playlist fully loaded!"
 
-[node name="HTTPRequest" type="HTTPRequest" parent="." unique_id=1862954798]
+[node name="HTTPRequest" type="HTTPRequest" parent="." unique_id=1862954798 groups=["Background and Other"]]
 
 [node name="Playlist post screen" parent="." unique_id=300126671 instance=ExtResource("4_bdkiy")]
 layout_mode = 1
@@ -114,7 +125,7 @@ text = "See Artist Credits!
 (Temp Button)"
 metadata/_edit_use_anchors_ = true
 
-[node name="Transition Animations" parent="." unique_id=1865240901 instance=ExtResource("9_xwajn")]
+[node name="Transition Animations" parent="." unique_id=1865240901 groups=["Background and Other"] instance=ExtResource("9_xwajn")]
 layout_mode = 1
 
 [connection signal="pressed" from="Display Screen/ScrollContainer/Icon Container/Stats Screen Button" to="." method="backstage_pass"]

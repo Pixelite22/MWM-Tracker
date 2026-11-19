@@ -28,6 +28,81 @@ var least_excludes = ["Scott the Woz", "Susie Haltmann", "Discoholic", "Cici", "
 ##Tony Stark and Garfield each have a single song in the entire tourny, both in remix week.  They aren't really characters but just needed to be credited properly
 ##Misc is the catch all for the songs that have characters we haven't heard of
 
+var comp_link = {
+	#Composer : Most Recent Credit link from latest song
+	"theguy" : "https://www.youtube.com/@TheGuy420",
+	"wholepunch" : "https://soundcloud.com/whole-punch",
+	"gnirob" : "https://soundcloud.com/gnirob",
+	"cactusteam" : "https://soundcloud.com/cactusteam",
+	"vincentmashups" : "https://www.youtube.com/@VincentMashups",
+	"mayo" : "https://soundcloud.com/may-o-473548539",
+	"somerandomaccount" : "https://soundcloud.com/somerandacct",
+	"cave.chimera" : "https://soundcloud.com/cave-chimera",
+	"marigoldisalive" : "https://soundcloud.com/marigoldisalive",
+	"cheesefestivities" : "https://www.youtube.com/@CheeseMashups",
+	"diamondbrickz" : "https://soundcloud.com/demionbrisk",
+	"yosh" : "https://soundcloud.com/user-447548212",# "https://www.youtube.com/@yosh6248"],
+	"fenzofrfr" : "https://soundcloud.com/fenzofrfr",
+	"orelover" : "https://soundcloud.com/oreloverr",#"https://soundcloud.com/orelover15", 
+	"vvsvlogs" : "https://soundcloud.com/vvsvlogs",
+	"lydian" : "https://soundcloud.com/lydian_music_sc",
+	"rinaten" : "https://soundcloud.com/yaysmile",
+	"avery999" : "https://soundcloud.com/avery-999",
+	"expensivedispanser" : "https://soundcloud.com/expensivedispenser",
+	"nomi" : "https://soundcloud.com/nomi-spector",
+	"kaz" : "https://soundcloud.com/abluetomato",
+	"jude.rvr" : "https://soundcloud.com/judervr",
+	"flux" : "N/A",
+	"xinos" : "https://soundcloud.com/yayxinos", #might not work, gotta check it
+	"[cymancyan]" : "https://soundcloud.com/cymancyan",
+	"markie" : "https://www.youtube.com/channel/UCseOJZyJDZqPEv9ZZKChtlQ",
+	"evkem" : "https://soundcloud.com/evkem",
+	"ms360" : "N/A",
+	"asampleofnoodles" : "https://soundcloud.com/asampleofnoodles",
+	"theholyt-bo" : "N/A",
+	"aurora" : "https://soundcloud.com/megalolazing-1",
+	"ziiruu" : "https://soundcloud.com/jt-my-beloved",
+	"donnietheguy" : "https://www.youtube.com/c/DonnieTheGuy",
+	"el senva" : "https://soundcloud.com/el_senva",
+	"crunkjesus" : "https://soundcloud.com/crunkjesus-nwg-part2",
+	"nwg" : "https://soundcloud.com/crunkjesus-nwg-part2",
+	"crunkjesus&nwg" : "https://soundcloud.com/crunkjesus-nwg-part2",
+	"jiam2dash" : "https://soundcloud.com/jiam2dash",
+	"cargo" : "https://soundcloud.com/lilcargoshort",
+	"salh" : "https://soundcloud.com/nozomi82",
+	"bluethunder" : "https://soundcloud.com/blue-thunder1",
+	"tawnybarnowl" : "https://soundcloud.com/tawnybarnowl-does-mashups",
+	"carmel" : "https://soundcloud.com/carmelpart2",
+	"xysam" : "https://www.youtube.com/channel/UC2qpUOJnhaJPsMF6aS3jJlQ",
+	"navag8r" : "https://soundcloud.com/naviiii",
+	"xxzzy" : "N/A",
+	"swoldow" : "https://soundcloud.com/swoldow",
+	"adamconover" : "N/A",
+	"thewonderfulpowerofimagination" : "N/A",
+	"deus3xmachina" : "https://soundcloud.com/deus3xmachina",
+	"splurgytpeb" : "https://soundcloud.com/splurgyishere",
+	"ieslarpke" : "https://soundcloud.com/even_filthier_senpai",
+	"hengusm" : "https://soundcloud.com/hengusm",
+	"playxel" : "https://x.com/playxel1",
+	"toadie" : "https://soundcloud.com/dashingtoadie-the-sequel",
+	"minix" : "https://www.youtube.com/channel/UCbeElck9tyQRDY7RNIh7qoA",
+	"kidwhomhasahat" : "https://x.com/kidwhomhasahat",
+	"mr.skerpentine" : "https://soundcloud.com/mrskerpentineneo",
+	"cris" : "https://soundcloud.com/crismashup",
+	"djgrooves" : "N/A",
+	"weh" : "https://soundcloud.com/weh-makes-the-funnies",
+	"friendthebarrel" : "https://www.youtube.com/channel/UCs3h-_WGQD1J80D1Ymg1TyQ",
+	"friedweegee" : "https://soundcloud.com/friedweegee",
+	"kryptodigital" : "https://www.youtube.com/channel/UCYxugpxUj8s9lCGTEI-qREA",
+	"googa" : "https://soundcloud.com/googa-772306138",
+	"dreem" : "https://soundcloud.com/dreemstrider",
+	"pteracotta" : "https://soundcloud.com/pteracotta",
+	"aeiouko" : "https://soundcloud.com/keep-smyling-2",
+	"STATIVOLT".to_lower() : "https://www.youtube.com/channel/UC3KxYfFxiU5AHKmVBPVOdEQ",
+	"nini" : "https://www.youtube.com/channel/UClSrHLxT-3ftTklPuFBYU1A"
+}
+#WHAT IS AN FLP AND HOW DID NINI DO IT
+
 
 #Declare some needed nested arrays
 var favs = [
@@ -169,7 +244,7 @@ func fav_comp():
 	
 	comp_array.sort_custom(comp_sorting) #and sort it from highest to lowest
 	
-	print(Global.composer_dict)
+	#print(Global.composer_dict)
 	
 	var i = 1
 	for music in comp_array: #for each musician in the comp array
@@ -192,26 +267,36 @@ func fav_comp():
 	create_new_credit("Anonymous (Per Request)")
 
 var char_music_rep = []
-func create_new_credit(musician):
-	var musician_label = Label.new()
+func create_new_credit(musician : String):
+	#Create new labels for the musician, the songs, and a string to copy into the song label
+	var musician_label = LinkButton.new()
 	var song_label = Label.new()
 	var songs = ""
-	musician_label.autowrap_mode = 2
+#	musician_label.autowrap_mode = 2
+	#Set up the label with the correct settings
 	musician_label.add_theme_color_override("font_outline_color", Color.BLACK)
 	musician_label.add_theme_constant_override("outline_size", 10)
 	musician_label.add_theme_font_size_override("font_size", 36)
-	musician_label.text = musician + ": "
+	musician_label.text = musician + ": " #and assign the musician to the label
+	#Then, if the musician has a valid link to an account they run
+	if musician.to_lower().replace(" ", "") in comp_link.keys() and comp_link[musician.to_lower().replace(" ", "")] != "N/A":
+		musician_label.uri = comp_link[musician.to_lower().replace(" ", "")] #Link to their account
+	#If the musician is in the global composer dictionary
 	if musician in Global.composer_dict.keys():
+		#For the song stored within their key
 		for song in Global.composer_dict[musician]:
+			#Remove the unneeded bits of the title
 			song = song.substr(0, song.find(" - Mashup Week: Megamix"))
-			song = song.substr(0, song.find(" - Remix Week"))
+			song = song.substr(0, song.find("- Remix Week"))
 #			await song_check.emit(song)
+			#And add the song to the songs var
 			songs += " - " + song
 #			for char in char_music_rep:
 #				char_img = TextureRect.new()
 #				char_img.size.y
-				
+			#and then put a new line at the end
 			songs += "\n"
+	#After the loop, remove the last endline and set the collected songs to the song label, as well as edit settings
 	songs.rstrip("\n")
 	song_label.text = songs
 	song_label.autowrap_mode = 2
@@ -219,7 +304,9 @@ func create_new_credit(musician):
 	song_label.add_theme_constant_override("outline_size", 10)
 	song_label.add_theme_font_size_override("font_size", 27)
 	
+	#find the location of the button, which should be the final thing in the list
 	var button_loc = $"Fav Composers Screen/VBoxContainer/Return to Stats Screen".get_index()
+	#and add and move the labels to sort themselves out based on this
 	v_box_container_comps.add_child(song_label)
 	v_box_container_comps.move_child(song_label, button_loc)
 	v_box_container_comps.add_child(musician_label)

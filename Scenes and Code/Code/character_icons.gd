@@ -4,9 +4,55 @@ class_name char_icon
 signal char_list_shown(char_repped : String)
 
 @export var character : String
+@export var show_stats : bool = true
+
+#Replace & with and and _ with space
+#For all but the words that need to stay capital (PLAYING WITH POWER, DIO, MTT) FIX CASING
+#Add punctuation back for needed characters(! for playing with power)
+enum char_options {
+	NEIL_CIPHER, 
+	TYLER_AND_THE_GRINCH, 
+	KID_COBRA, 
+	DETECTIVE_HAT_KID,
+	LIL_DARKIE,
+	PLAYING_WITH_POWER,
+	HEAD_CHEF_HEAVY,
+	GUZMA,
+	HEAVEN_ASCENSION_DIO,
+	RULER_OF_EVERYTHING,
+	SNAILIENS,
+	MONSTERMAU5,
+	ALLSTAR_BARKLEY,
+	ACE_D_COPULAR,
+	GSPORTS,
+	MTT_TOUR,
+	SCATMAN_AND_HATMAN,
+	BAD_GIRLZ,
+	RICK_HENTAI,
+	CADENCE,
+	RIVER_CITY_GIRLS,
+	REANIMATEDD,
+	FORUM_FREAKSHOW,
+	BLACK_MAMBA_FARQUAAD,
+	HOT_ONES,
+	PAINFUL_DREAMERS,
+	NETHERRACK_NIGHTMARES,
+	ELLIANA,
+	MADEON,
+	LOFI_GIRL,
+	GUSTAVO_ROCQUE,
+	CLUB_BANGERS,
+	SCOTT_THE_WOZ,
+	SUSIE_HALTMANN,
+	DISCOHOLIC,
+	CICI,
+	DEXTERS_DAD,
+	MISC
+	}
 
 
-var char_img_dict : Dictionary = {
+
+var char_img_dict : Dictionary[String, Array] = {
 	#Character : [stock, nameplate, fullart]
 	"Neil Cipher" : ["res://Assets/Arts/Megamix Stock Icons/Neil Cipher Stock Icon (Rose Shrimp).png", "res://Assets/Arts/Name Plates/Neil Cipher Name Plate.png", "res://Assets/Arts/Full Art/Neil Cipher (Rose Shrimp).png"],
 	"Tyler & The Grinch": ["res://Assets/Arts/Megamix Stock Icons/Tyler _ The Grinch Stock Icon (FenzoFRFR, TVGhost, Coach).png", "res://Assets/Arts/Name Plates/Tyler _ The Grinch Name Plate.png", "res://Assets/Arts/Full Art/Tyler _ The Grinch (Anonymous).png"],
@@ -51,6 +97,7 @@ var char_img_dict : Dictionary = {
 
 @onready var icon: TextureRect = $Icon
 @onready var nameplate: TextureRect = $Nameplate
+@onready var text_boxes: Control = $"Text Boxes"
 @onready var songs: RichTextLabel = $"Text Boxes/Songs"
 @onready var solos: RichTextLabel = $"Text Boxes/Solos"
 @onready var collabs: RichTextLabel = $"Text Boxes/Collabs"
@@ -89,6 +136,10 @@ func song_list():
 		elif song.contains(" - Remix Week"): #Repeat above but for remix tag
 			var song_end = song.find(" - Remix Week")
 			item_list.add_item(song.substr(0, song_end) + song.substr(song_end + 13))
+			Global.remix_songs += 1
+		elif song.contains("- Remix Week"): #Repeat above but for remix tag
+			var song_end = song.find("- Remix Week")
+			item_list.add_item(song.substr(0, song_end) + song.substr(song_end + 12))
 			Global.remix_songs += 1
 		else: #and if none of the tags are there
 			item_list.add_item(song) #Just add the song 
