@@ -105,14 +105,14 @@ z_index = 2
 layout_mode = 0
 offset_left = 206.95201
 offset_top = 27.0
-offset_right = 508.90405
+offset_right = 508.904
 offset_bottom = 72.0
 theme_override_font_sizes/font_size = 32
 max_text_lines = 3
 auto_width = true
 auto_height = true
 item_count = 1
-icon_mode = 0
+same_column_width = true
 item_0/selectable = false
 
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]

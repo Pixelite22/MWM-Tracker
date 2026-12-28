@@ -2,6 +2,7 @@ extends Control
 
 signal playlist_button_pressed
 signal saved_playlist_show
+signal new_screen(new_state)
 
 @onready var playlist_entry: LineEdit = $"Playlist Entry"
 @onready var go_button: Button = $"Go Button"
@@ -12,6 +13,7 @@ signal saved_playlist_show
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	icon_beat() #called to keep the megamix heart beating
+
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -36,13 +38,13 @@ func _on_button_pressed() -> void: #called when the button is pressed
 		
 		#await icon_transed
 		
-		playlist_button_pressed.emit() #emit the signal that the button was pressed
+		new_screen.emit(3) #emit the signal that the button was pressed
 	else:
 		pass
 
 
 func _on_saved_playlists_button_pressed() -> void:
-	saved_playlist_show.emit()
+	new_screen.emit(2)
 	
 
 signal icon_transed

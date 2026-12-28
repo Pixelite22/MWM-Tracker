@@ -107,24 +107,24 @@ var songs_included = []
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	if icon != null:
-		icon_setup()
-	Global.scan_done.connect(song_list)
+	if icon != null: #if the icon exists
+		icon_setup() #call the setup function
+	Global.scan_done.connect(song_list) #connect the scan_done signal from the global script so we can know when the scan of the playlist is finished
 
 func icon_setup(full_art := false):
-	if full_art and char_img_dict[character][2] != null:
-		icon.texture = load(char_img_dict[character][2])
-	else:
+	if full_art and char_img_dict[character][2] != null: #If the full art isn't null and the full art section of the dictionary isn't null
+		icon.texture = load(char_img_dict[character][2]) #set the texture of the icon to the full art
+	else: #otherwise
 		icon.texture = load(char_img_dict[character][0]) #load the image associated with the character into the icon node
 	if char_img_dict[character][1] != null: #If there is a name plate
 		nameplate.texture = load(char_img_dict[character][1]) #load the nameplate as well
 
 #This is called every time the song total is updated
 func update_stats():
-	songs.text = "Songs:\n" + str(Global.char_dict[character][0]) 
-	solos.text = "Solos:\n" + str(Global.char_dict[character][1])
-	collabs.text = "Collabs:\n" + str(Global.char_dict[character][2])
-	if character == "Misc.":
+	songs.text = "Songs:\n" + str(Global.char_dict[character][0]) #Set songs to show the correct value
+	solos.text = "Solos:\n" + str(Global.char_dict[character][1]) #Set solo to show the correct value
+	collabs.text = "Collabs:\n" + str(Global.char_dict[character][2]) #Set collabs to show the correct value
+	if character == "Misc.": 
 		print("Songs Included: ", songs_included)
 
 func song_list():
@@ -149,19 +149,21 @@ func song_list():
 func _process(delta: float) -> void:
 	pass
 
-
+#Called when the mouse hovers over the character, or a character is tapped on by a finger
 func _on_mouse_entered() -> void:
-	char_list_shown.emit(character)
-	if item_list:
-		item_list.position = get_local_mouse_position() + Vector2(5, 0)
-		item_list.fixed_column_width = DisplayServer.window_get_size_with_decorations().x - get_global_mouse_position().x - 5 - 15
-		item_list.show()
+	char_list_shown.emit(character) #Emit the signal showing which character is having their menu shown
+	if item_list: #if the item list exists
+		item_list.position = get_local_mouse_position() + Vector2(5, 0) #Reposition it to be where the user tapped or moused over, and a bit to the right to not stop scrolling
+		item_list.fixed_column_width = get_viewport().size.x - get_global_mouse_position().x - 5 - 15 #Make it squash to not go off the screen
+		item_list.show() #show the list
 
+#called when mouse exits the character or the finger taps elsewhere
 func _on_item_list_mouse_exited() -> void:
 	item_list_handle()
 
+#Pretty much same as above but is just a catch all
 func _on_item_list_focus_exited() -> void:
 	item_list_handle()
 
 func item_list_handle():
-	item_list.hide()
+	item_list.hide() #hide the list

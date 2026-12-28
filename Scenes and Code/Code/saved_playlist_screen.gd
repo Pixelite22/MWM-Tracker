@@ -1,6 +1,7 @@
 extends Control
 
 signal kick_it
+signal new_screen(new_state)
 
 @onready var v_box_container: VBoxContainer = $ScrollContainer/VBoxContainer
 
@@ -84,7 +85,7 @@ func imma_firin_my_playzar(playlist_link):
 	else: #otherwise
 		Global.playlist_id = playlist_link.substr(playlist_id_start) #Just copy the id link
 	
-	kick_it.emit() #then emit the kick it signal for the rest of the program to handle
+	new_screen.emit(3) #then emit the kick it signal for the rest of the program to handle
 
 func name_changer():
 	name_change_popup.show()

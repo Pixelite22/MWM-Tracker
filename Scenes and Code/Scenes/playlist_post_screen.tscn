@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://y1impgdrqw3y" path="res://Scenes and Code/Code/playlist_post_screen.gd" id="1_d7vgh"]
 [ext_resource type="Texture2D" uid="uid://clrsbgc64s7bd" path="res://Assets/Arts/Megamix Stock Icons/Megamix Discord Icon No BG.png" id="2_6oslv"]
 [ext_resource type="Script" uid="uid://318xgktjb76i" path="res://Scenes and Code/Code/icon.gd" id="3_yfe8t"]
+[ext_resource type="Texture2D" uid="uid://r0bsuub3y21e" path="res://Assets/Arts/Other/YouTube_full-color_icon_(2017).svg" id="4_afsih"]
 
 [node name="Playlist post screen" type="Control" unique_id=300126671]
 layout_mode = 3
@@ -103,5 +104,33 @@ position = Vector2(359.99994, 359.99997)
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("2_6oslv")
 
+[node name="Youtube Icon" type="TextureRect" parent="." unique_id=244199741]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.078
+anchor_top = 0.48700002
+anchor_right = 0.13800001
+anchor_bottom = 0.51100004
+offset_left = -0.15999985
+offset_top = 0.6399536
+offset_right = -14.360008
+offset_bottom = -10.080078
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("4_afsih")
+stretch_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Youtube link" type="LinkButton" parent="Youtube Icon" unique_id=947309598]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -0.49998283
+offset_right = -0.49998283
+grow_horizontal = 2
+grow_vertical = 2
+uri = "https://www.youtube.com/"
+
 [connection signal="pressed" from="Go Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Saved Playlists Button" to="." method="_on_saved_playlists_button_pressed"]
+[connection signal="pressed" from="Youtube Icon/Youtube link" to="." method="_on_yt_button_pressed"]

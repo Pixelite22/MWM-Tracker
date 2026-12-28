@@ -16,13 +16,13 @@ script = ExtResource("1_0mgpu")
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
-anchor_bottom = 0.112
-offset_bottom = -97.36
+anchor_bottom = 0.156
+offset_bottom = -153.68001
 grow_horizontal = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 10
-theme_override_font_sizes/normal_font_size = 26
-theme_override_font_sizes/italics_font_size = 15
+theme_override_font_sizes/normal_font_size = 36
+theme_override_font_sizes/italics_font_size = 23
 bbcode_enabled = true
 text = "Welcome to the Mashup Week: Megamix Playlist Companion! 
 [i](Not officially related to the Weekyard, nor sponsored by Geico)[/i]
@@ -31,31 +31,70 @@ fit_content = true
 autowrap_mode = 2
 horizontal_alignment = 1
 
-[node name="Character Display Button" type="Button" parent="." unique_id=731001975]
-layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
-text = "Character Stats!"
+[node name="Playlist Menus" type="Button" parent="." unique_id=1252680909]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.188
+anchor_top = 0.73950005
+anchor_right = 0.81200004
+anchor_bottom = 0.78550005
+offset_left = 0.13999939
+offset_top = -0.060058594
+offset_right = -0.14001465
+offset_bottom = 0.059936523
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 37
+text = "Playlist Stats!"
+metadata/_edit_use_anchors_ = true
 
-[node name="Stat Menu Button" type="Button" parent="." unique_id=555785521]
-layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
-text = "Your Stats!"
+[node name="Games and Extras" type="Button" parent="." unique_id=1854537256]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.19066666
+anchor_top = 0.8210313
+anchor_right = 0.81466675
+anchor_bottom = 0.8680313
+offset_left = 0.22000122
+offset_top = 0.57995605
+offset_right = -0.060058594
+offset_bottom = -0.5800171
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 37
+text = "Games!"
+metadata/_edit_use_anchors_ = true
 
-[node name="Different Playlist Button" type="Button" parent="." unique_id=1252680909]
-layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
-text = "Enter a different playlist!"
+[node name="Artist Credits" type="Button" parent="." unique_id=555785521]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.19066666
+anchor_top = 0.90150005
+anchor_right = 0.81466675
+anchor_bottom = 0.94850004
+offset_left = 0.22000122
+offset_top = 0.57995605
+offset_right = -0.060058594
+offset_bottom = -0.5800781
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 37
+text = "Artist Credits!"
+metadata/_edit_use_anchors_ = true
 
 [node name="Bracket" type="Control" parent="." unique_id=1326730200]
 custom_minimum_size = Vector2(640, 360)
-anchors_preset = 0
-anchor_left = 0.06388889
-anchor_top = 0.11953125
-anchor_right = 0.9527778
-anchor_bottom = 0.40078124
+layout_mode = 1
+anchor_left = 0.055999998
+anchor_top = 0.27775002
+anchor_right = 0.94400007
+anchor_bottom = 0.55975
+offset_left = -0.3199997
+offset_top = 0.47998047
+offset_right = 0.3199463
+offset_bottom = -0.4800415
+grow_horizontal = 2
+grow_vertical = 2
 metadata/_edit_use_anchors_ = true
 
 [node name="Bracket Image" type="TextureRect" parent="Bracket" unique_id=237199413]
@@ -451,3 +490,6 @@ position = Vector2(0, -145)
 
 [node name="1" type="Marker2D" parent="Bracket/Possible Positions/Final Round" unique_id=1079132357]
 position = Vector2(0, 133)
+
+[connection signal="pressed" from="Playlist Menus" to="." method="_on_playlist_menus_pressed"]
+[connection signal="pressed" from="Artist Credits" to="." method="_on_artist_credits_pressed"]

@@ -279,22 +279,30 @@ func print_credits():
 	end_of_box.queue_free()
 
 var art_rep = []
+#called when needing to make a new artist credit
 func create_new_credit(artist : String, type : String):
 #	print("Printing " + artist + " for their work in " + type)
-	var artist_link = LinkButton.new() 
-	var art_label = Label.new()
-	var arts = ""
-	var placement : int
+	var artist_link = LinkButton.new() #Create a new linkbutton for the artist site to be linked to
+	var art_label = Label.new() #Create a new label to write credits in
+	var arts = "" #empty string for credits
+	var placement : int #integer to assign order
 #	musician_label.autowrap_mode = 2
+	#Set up musician credit font styles
 	artist_link.add_theme_color_override("font_outline_color", Color.BLACK)
 	artist_link.add_theme_constant_override("outline_size", 10)
 	artist_link.add_theme_font_size_override("font_size", 36)
-	artist_link.text = artist + ": "
-	if artist.to_lower().replace(" ", "") in artist_cred_link.keys() and artist_cred_link[artist.to_lower().replace(" ", "")] != "N/A":
-		artist_link.uri = artist_cred_link[artist.to_lower().replace(" ", "")]
+	artist_link.text = artist + ": " #set the link button to say the name of the artist
+	if artist.to_lower().replace(" ", "") in artist_cred_link.keys() and artist_cred_link[artist.to_lower().replace(" ", "")] != "N/A": #if the artist is within the keys dictionary
+		artist_link.uri = artist_cred_link[artist.to_lower().replace(" ", "")] #connect his link to this link button
 		#print(artist + " uri successfully set as: " + artist_link.uri)
-	if artist.to_lower().replace(" ", "") in artist_cred_link.keys():
+	if artist.to_lower().replace(" ", "") in artist_cred_link.keys(): #again check if in keys
 		match type:
+			#"Category of art"
+			#	if artist is in that category dictionary:
+			#		for all art credited to them:
+			#			add the art credits to the art var, with newlines to not put them all on the same row
+			#		remove the final newline on the arts var 
+			#		Set placement to the amount of credits, which will make equal creded people vary but still
 			"Full Art":
 				if artist in full_art_cred_dict.keys():
 					for art in full_art_cred_dict[artist]:
@@ -321,36 +329,40 @@ func create_new_credit(artist : String, type : String):
 					placement = end_of_box.get_index()
 					#print(placement)
 	
-	art_label.text = arts
-	art_label.autowrap_mode = 2
+	art_label.text = arts #set the art label to arts
+	#label settings
+	art_label.autowrap_mode = 2 
 	art_label.add_theme_color_override("font_outline_color", Color.BLACK)
 	art_label.add_theme_constant_override("outline_size", 10)
 	art_label.add_theme_font_size_override("font_size", 27)
 	
+	#set up the art credit
 	art_box_container.add_child(art_label)
 	art_box_container.move_child(art_label, placement)
 	art_box_container.add_child(artist_link)
 	art_box_container.move_child(artist_link, placement)
 
-	
-	
+
 func take_a_bow(art_dict):
 	var label
 	var label_inst
 	var i = 0
-	for artist in art_dict.keys():
+	for artist in art_dict.keys(): #For each artist in the the art_dictionary
 		i += 1
-		label_inst = Label.new()
+		label_inst = Label.new() #Add a new label
 		#label_inst = label.instantiate()
+		#Format the label
 		label_inst.autowrap_mode = 2
 		label_inst.add_theme_color_override("font_outline_color", Color.BLACK)
 		label_inst.add_theme_constant_override("outline_size", 10)
 		label_inst.add_theme_font_size_override("font_size", 13.5)
 		label_inst.text = artist + ": "
+		#For art meant to be credited to the artist
 		for art in art_dict[artist]:
-			label_inst.text += art + ", "
-		label_inst.text = label_inst.text.rstrip(", ")
-		art_box_container.add_child(label_inst)
+			label_inst.text += art + ", " #add that art to the label, and add a comma for the next one
+		label_inst.text = label_inst.text.rstrip(", ") #Remove the final one
+		art_box_container.add_child(label_inst) #Add the child to the art_box 
+		#Find which of the three boxes it belongs in and move it into there
 		if art_dict == full_art_cred_dict:
 			art_box_container.move_child(label_inst, full_art_credits.get_index() + i)
 		elif art_dict == stock_icon_cred_dict:

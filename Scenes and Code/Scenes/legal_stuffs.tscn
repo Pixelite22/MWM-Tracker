@@ -1,0 +1,182 @@
+[gd_scene format=3 uid="uid://cjwp0gknysgjd"]
+
+[node name="Legal Stuffs" type="Control" unique_id=1863582994]
+layout_mode = 3
+anchor_right = 1.0
+anchor_bottom = 0.51953125
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="ColorRect" parent="." unique_id=871956228]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5176471)
+
+[node name="Intro" type="Label" parent="." unique_id=2097016336]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.038000003
+offset_bottom = 0.3599968
+grow_horizontal = 2
+text = "Alright we all hate these so I will try to make this quick and understandable, as I am required to include them for this app to be usable to all of you."
+autowrap_mode = 2
+
+[node name="TOS Container" type="Control" parent="." unique_id=340413058]
+layout_mode = 1
+anchor_top = 0.13332376
+anchor_right = 1.0
+anchor_bottom = 0.1999175
+offset_top = 0.27999878
+offset_bottom = 0.040008545
+grow_horizontal = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="TOS Header" type="Label" parent="TOS Container" unique_id=768358731]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.319
+offset_right = 177.0
+offset_bottom = 0.006000519
+grow_horizontal = 2
+text = "Terms of Service Disclosure:"
+
+[node name="TOS" type="Label" parent="TOS Container" unique_id=551273457]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.53800005
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -0.028003693
+grow_horizontal = 2
+grow_vertical = 0
+text = "By using this app, you are bound to the youtube Terms of Service.  Anything on their ToS, applies here where applicable.  Below you can find a link to the ToS to review yourself."
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="TOS2" type="Label" parent="TOS Container" unique_id=909738885]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.77782285
+anchor_right = 1.0
+anchor_bottom = 1.9905357
+offset_top = -0.028003693
+grow_horizontal = 2
+grow_vertical = 0
+text = "This app uses YouTube API Services. By using it, you agree to be bound by the YouTube Terms of Service."
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="LinkButton" type="LinkButton" parent="TOS Container" unique_id=712032321]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.32200003
+anchor_top = 2.2182994
+anchor_right = 0.6
+anchor_bottom = 2.786867
+offset_left = 0.15997314
+offset_top = -0.022003174
+offset_right = -3.0517578e-05
+offset_bottom = 0.018005371
+text = "YouTube Terms of Service"
+uri = "https://www.youtube.com/t/terms"
+metadata/_edit_use_anchors_ = true
+
+[node name="Privacy Policy Container" type="Control" parent="." unique_id=780679597]
+layout_mode = 1
+anchor_top = 0.3555328
+anchor_right = 1.0
+anchor_bottom = 0.7545328
+offset_bottom = 0.27996826
+grow_horizontal = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Privacy Policy Header" type="Label" parent="Privacy Policy Container" unique_id=2043163331]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.231
+anchor_bottom = 0.045
+offset_right = -0.32000732
+offset_bottom = 0.0049991608
+text = "Privacy Policy:"
+
+[node name="Privacy Policy" type="Label" parent="Privacy Policy Container" unique_id=2100050542]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.045
+anchor_right = 1.0
+anchor_bottom = 0.95500004
+offset_top = 0.0049991608
+offset_bottom = -0.0050354004
+grow_horizontal = 2
+grow_vertical = 2
+text = "While this app collects no information from you past the link to a public youtube channel, I am required to have a privacy policy to list a few things about youtube.
+
+This app collects no user data, and the only thing it does is take a link you supply to it, and sort the music videos from the channel Mashup Week: Megamix based upon the information they supply in their descriptions.  It does save the playlist you supply for easy access later.
+
+To perform this, the app uses YouTube API services to collect the information from the music videos.
+
+This app does not ask for anything about you, including your log-in for YouTube, as this information is not required.
+
+Below is a link to YouTube's privacy policy, as I am required to supply it... and it also is good to look through if you understand legalese.
+
+"
+autowrap_mode = 2
+justification_flags = 162
+
+[node name="Privacy Policy2" type="Label" parent="Privacy Policy Container" unique_id=1842024152]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.9999902
+anchor_right = 1.0
+anchor_bottom = 1.1369962
+offset_top = -6.304596
+offset_bottom = 6.3045654
+grow_horizontal = 2
+grow_vertical = 2
+text = "In addition to YouTube's Privacy Policy, I am going to supply Google's as well just to be on the safe side, as YouTube is run by Google and using the API means using a YouTube service"
+autowrap_mode = 2
+justification_flags = 162
+metadata/_edit_use_anchors_ = true
+
+[node name="Privacy Policy3" type="Label" parent="Privacy Policy Container" unique_id=1635362944]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.13800001
+anchor_right = 1.0
+anchor_bottom = 1.139
+offset_top = -0.09667206
+offset_bottom = 0.035186768
+grow_horizontal = 2
+grow_vertical = 2
+text = "I don't collect your personal information. The app doesn't ask for your name, email, or YouTube login. The only thing it does is take a playlist link you provide and read the video titles and descriptions from the channel \"Mashup Week: Megamix\" through YouTube API Services to sort the music videos. The playlist link you supply is saved directly on the device using this app, so you can get back to it later, and I never see it nor does it ever get sent out anywhere.
+
+Because the app uses YouTube API Services, Google may process data from those requests (such as your IP address) under the Google Privacy Policy.  Because of this (and because I am required) I am also supplying a link to the Google Privacy Policy below."
+autowrap_mode = 2
+justification_flags = 162
+metadata/_edit_use_anchors_ = true
+
+[node name="LinkButton2" type="LinkButton" parent="Privacy Policy Container" unique_id=635726874]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.36688885
+anchor_top = 1.2740372
+anchor_right = 0.6108889
+anchor_bottom = 1.3678443
+offset_left = 0.33999634
+offset_top = -0.14202881
+offset_right = -0.34002686
+grow_horizontal = 2
+grow_vertical = 0
+text = "Google's Privacy Policy"
+uri = "https://policies.google.com/privacy"
+metadata/_edit_use_anchors_ = true

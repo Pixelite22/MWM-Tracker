@@ -1,18 +1,25 @@
 extends Control
 
+#Variables representing all the nodes in the main scene
+@onready var menu_screen: Control = $"Menu Screen"
 @onready var playlist_post_screen: Control = $"Playlist post screen"
 @onready var display_screen: Control = $"Display Screen"
 @onready var saved_playlist_screen: Control = $"Saved Playlist Screen"
 @onready var loading_screen: Control = $"Loading Screen"
 @onready var stats_screen: Control = $"Stats Screen"
 @onready var transition_animations: Control = $"Transition Animations"
-
-
-@onready var http_request: HTTPRequest = $HTTPRequest
 @onready var icon_container: VBoxContainer = $"Display Screen/ScrollContainer/Icon Container"
 
+#Seperated this one as it is for the httprequest which is imperative for the app and needs to be referred back to later
+@onready var http_request: HTTPRequest = $HTTPRequest
+
+#Seperated this as well as this is for the state machine and i dont want it getting lost in the mess of other variables
+@onready var states := $"State Machine"
+
+#VERY IMPORTANT: This variable will store the link of the page the app is looking at and is what the app uses to know what page it is on
 var page
 
+#Mostly unneeded due to the state machine but haven't refactored yet
 var screen_tracking = [] #current, prev
 
 #App States
@@ -20,14 +27,21 @@ const STATE = ["Display", "Entry", "Saved", "Menu", "Loading", "Stats"]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	playlist_post_screen.playlist_button_pressed.connect(start_the_show)
-	saved_playlist_screen.kick_it.connect(start_the_show)
-	stats_screen.song_check.connect(mic_check)
+	#Screen State Transitions
+	playlist_post_screen.new_screen.connect(states.set_state)
+	menu_screen.new_screen.connect(states.set_state)
+	saved_playlist_screen.new_screen.connect(states.set_state)
+	display_screen.new_screen.connect(states.set_state)
 	
-	playlist_post_screen.saved_playlist_show.connect(load_em_and_show_em)
+	#Other needed signals
+	stats_screen.song_check.connect(mic_check)
 	Global.scan_done.connect(shows_over)
 
 func start_the_show():
+	'''
+	Handles transfering from current screen to the results screen.
+	Also kicks off the meat of the app by calling request page function at the end.
+	'''
 	transition_animations.video_call()
 	await transition_animations.transition_hiding
 	
@@ -45,48 +59,58 @@ func start_the_show():
 	request_page() #Call the request page func
 
 func load_em_and_show_em():
-	transition_animations.video_call()
-	await transition_animations.transition_hiding
+	'''
+	Handles reloading the saved playlists into the app
+	'''
+	transition_animations.video_call() #Play the animation
+	await transition_animations.transition_hiding #wait for the transtition to end
 	
 	for child in get_children(): #for all child nodes
 		if child is not TextureRect and child is not HTTPRequest and not child == transition_animations and not child.is_in_group("Background and Other"): #if node isnt background or internet grabber
 			child.hide() #hide it
-	saved_playlist_screen.show() #show the saved playlist
-	screen_tracking = [saved_playlist_screen, playlist_post_screen]
-	if saved_playlist_screen.find_child("VBoxContainer", true):
-		for button in saved_playlist_screen.find_child("VBoxContainer", true).get_children():
-			button.queue_free()
-	await Global.load_playlists()
+	if saved_playlist_screen.find_child("VBoxContainer", true): #Search the whole saved playlist tree for the first VBoxContainer
+		for button in saved_playlist_screen.find_child("VBoxContainer", true).get_children(): #for each button in the tree
+			button.queue_free() #delete it
+	await Global.load_playlists() #wait for the playlist to stop loading
 	saved_playlist_screen.release_da_buttons() #sort_em_out(Global.playlist_dict) #start the sorting function on the loaded playlist 
 
 var last_link
 func request_page():
+	'''
+	Actually handles starting the meat of the app
+	Requests the http_request node to actually search the web for the app to the worker middle man, which will then get the information for the app
+	'''
 	if not http_request.request_completed.is_connected(page_read): #if the webpage hasn't already been connected
 		http_request.request_completed.connect(page_read) #set the signal to this function to activate when the request is complete
 	if Global.link != last_link:
 		http_request.request(Global.link) #Get the request moving
 	else:
 		print("ERROR:  Link is unchanged")
-	last_link = Global.link
+	last_link = Global.link #Set the last link to the link in global
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	'''
+	Runs every frame
+	in this case, it will handle:
+		screen tracking when on display screen
+		what happens when pressing the back button
+	'''
 	if display_screen.visible: #if we can see the display screen
 		screen_tracking = [display_screen, playlist_post_screen] #set up the screen tracking
 	if Input.is_action_just_pressed("Backout"): #if the back button is pressed
-		if screen_tracking[0] == display_screen: #If the screen is currently the display screen
-			for char in Global.char_dict: #Loop through the characters
-				Global.char_dict[char] = [0, 0, 0] #and set their song counts to 0
-		screen_tracking[1].show() #Show the previous screen
-		print("Screen: " + str(screen_tracking[1]) + " Now showing.  Screen: " + str(screen_tracking[0]) + " now hidden.")
-		screen_tracking[0].hide() #Hide the current
-		#Swap the two screens
-		var temp = screen_tracking[1] 
-		screen_tracking[1] = screen_tracking[0]
-		screen_tracking[0] = screen_tracking[1]
+		if not states.state_map.is_empty(): #If not at the first screen of the app
+			states.set_state(states.state_map[-1]) #set the state back to the previous screen in the map
+		else: #If on the first screen
+			get_tree().quit() #close the app
 
 func page_read(result, response_code, headers, body):
-	page = JSON.parse_string(body.get_string_from_utf8()) #Set the page to a JSON made of all text on the page
+	'''
+	This function handles reading the page the data recieved from the middle man
+	The middle man handles the inputs and aren't needed to be worried about by a reader or coder
+	that being said, the body is the main thing we care about specifically in this case, as it holds the important data
+	It also will attempt to move to the next page of the playlists
+	'''
+	page = JSON.parse_string(body.get_string_from_utf8())#JSON.parse_string(body.get_string_from_utf8()) #Set the page to a JSON made of all text on the page
 	
 	song_catcher() #Call this to catch and record song info
 	#print(str(Global.composer_dict))
@@ -94,6 +118,15 @@ func page_read(result, response_code, headers, body):
 	next_page() #move to the next webpage
 
 func song_catcher():
+	'''
+	This function actually scrolls the data recived from the JSON
+	specifically, it looks in the items section of the data, pulling out the description,
+	ensuring there is at least one character the song is credited to, then extracts that character
+	and sends the song to the character incrementer function to give that point to the chatacter
+	and then sends it to the misc catcher to see if there is an unknown character credited to the song 
+	(See Garfield, Tony Stark, fan-made characters, or other tournament songs that structured the character id the same way MWM did)
+	Then search the description for who the credited musician is, and credit them in the credit page
+	'''
 	#The way tthe api page is structured, you need to narrow down where the description is stroed for each video
 	for descrips in page["items"]: #This loop runs over every song on the api page (about 5)
 		var description = descrips["snippet"]["description"] #This variable targets the description text only
@@ -129,6 +162,18 @@ func song_catcher():
 			musician_credit(description.substr(str_start + 10, str_end - (str_start + 10)), descrips["snippet"]["title"])
 
 func musician_credit(composer : String, song : String):
+	'''
+	Function to credit musicians
+	Composer = Username(s) of the composer as a string
+	Song = Name of song they are credited on as a string
+	The function will take multiple composers in one string, and search the string for common seperator words
+	it will then cut the multiple names apart and credit the single song to all people listed on the song
+	It does so recursively.
+	It dynamically adds musicians, so if one isn't seen before, it will create a brand new credit section for them
+	Because of this, it can also mistakenly add the same user twice if they use a different name or are mispelled.
+	To combat this, it uses another function defined later named musician variant catcher which will search through
+	 known errors and renames and fix the credits as needed.
+	'''
 	var seperators = [", ", " ft. ", " & "] #list of seperations used
 	var splits = 0
 	
@@ -138,9 +183,6 @@ func musician_credit(composer : String, song : String):
 	for key in Global.composer_dict.keys(): #for each key in the global composer dict
 		comps_available.get_or_add(key.to_lower().replace(" ", ""), key) #add them to the comps available dictionary, removing capitals and spaces
 	
-	
-	
-	print("Musician: " + composer + " made it to the credit function")
 	
 	for sep in seperators: #For each kind of seperator
 		if (composer.contains(sep)) and (not composer == "CrunkJesus & NWG"): #If the current passed in composer has the seperator (excluding one specific pair)
@@ -168,8 +210,13 @@ func musician_credit(composer : String, song : String):
 		Global.composer_dict.get_or_add(composer, [song]) #add the composer and their first song to the dictionary
 		Global.composer_times[composer] = 1 #and initialize the composer
 
-#Handles messups, name variations, and combo names aka Mayo getting creative
 func musician_variant_catcher(composer):
+	'''
+	Handles checking the composer passed in to correct or match:
+		messups (none really shown),
+		name variations (lil gniRob, Ore, etc.), 
+		and combo names (Weekyard, anything made by Mayo and another composer), 
+	'''
 	match composer:
 		#Name catch:
 		#	return newname
@@ -187,10 +234,15 @@ func musician_variant_catcher(composer):
 			return "Anonymous (Per Request)"
 		_:
 			return composer
-		
 
-#Split the musicians when there is more then one in a song
 func musician_split(composer : String, splits : int, sep_char : String):
+	'''
+	Splits the musicians when there is more then one in a song
+	Composer = string of multiple composers with the splits within
+	Splits = placement of split characters in the greater composer string
+	sep_char = the character used to seperate the composers
+	Returns a list of all composers, now seperated
+	'''
 	var comp_list = []
 	for i in range(splits + 1): #For i in the amount of split characters found in the string
 		comp_list.append(composer.substr(0, composer.find(sep_char))) #add the first composer to the comp_list
@@ -200,6 +252,15 @@ func musician_split(composer : String, splits : int, sep_char : String):
 
 #One error is this won't catch collabs with unidentified characters (holy fuck scott the woz) having tony being a big example
 func misc_catcher(song_found, str_start, str_end, description, song_name):
+	'''
+	This is to catch songs that fall through the cracks and aren't correctly credited to a character
+	This can be due to a character not being a part of the app's internal character dictionary
+	song_found = a boolian signaling if the song has or has not been credited
+	str_start = the start of the mysterious characters name
+	str_end = the end of the mysterious characters name
+	description = the description of the song from the youtube pull
+	song_name = self explanatory
+	'''
 	if not song_found or description.contains("Tony Stark"): #Bad fix and should rework this but for now Tony is the only exception where he appears in a collab with scott
 		#print(song_name + " Not found ")
 		var character_found = []
@@ -219,13 +280,19 @@ func misc_catcher(song_found, str_start, str_end, description, song_name):
 					curr_string = curr_string.substr(char_split + 2)
 			else:
 				character_found.append(description.substr(str_start, str_end - str_start))
-			#print("Misc Chars found", character_found)
 		else:
 			Global.char_dict["Misc."][1] += 1
 		icon_container.song_sorter("Misc.", song_name, true, character_found)
 
 func character_increment(chars_repped, song_name):
-	#print("Characters repped are: " + chars_repped)
+	'''
+	Simply here to increment the character counters when they are found in a song
+	Will increment the total, and either the solo or collab ctr depending on if they
+	are repped by them selves or with another contestant
+	Will also pass the song to the song sorter on the icon containers, which will add the name of an unseen character to the song name as well
+	chars_repped = string containing the characters represented
+	song_name = name of the song that the char is on
+	'''
 	var song_placed = false
 	var i = 0
 	for character in Global.char_dict: #This searches the character dictionary
@@ -244,6 +311,12 @@ func character_increment(chars_repped, song_name):
 	return song_placed
 
 func found_misspellings_and_special_cases(chars_repped, song_placed):
+	'''
+	Handles fixing misspellings and special cases on character names
+	Examples Include:
+		misspelling of Dio
+		Charles Barkley sometimes being repped with his "all star" midfix?  presuffix? infix?  I think this is called an infix?
+	'''
 	#Heaven ascenscion dio instead of heaven ascension dio
 	if chars_repped.to_lower().contains("heaven ascenscion dio"):
 		#print("Heaven Ascension DIO found, even with a mispelling")
@@ -267,26 +340,23 @@ func found_misspellings_and_special_cases(chars_repped, song_placed):
 
 var i = 0
 func next_page():
+	'''
+	Handles moving the youtube api to the next page, by essentially telling
+	global it's time to turn the page, and what the page number to turn to is
+	'''
 	if not page.has("nextPageToken") : #If there is a nextPageToken on the page
-		#print("Final page reached!  Final page is page " + str(i))
 		Global.scan_done.emit()
-		#if Global.next_page_key != page["nextPageToken"] && i != 0:
-		#	print("ERROR: PAGE NOT CORRECTLY INCREMENTED ON " + str(i) + " TRY")
-		#	print("NEXT KEY SHOULD BE " + page["nextPageToken"] + " BUT IS " + Global.next_page_key)
-		#	print("fixing now...")
-		#	print("Link was: " + Global.link)
-		#	Global.link.replace(Global.curr_page_key, Global.next_page_key)
-		#	print("Link is now: " + Global.link)
-		#	#request_page()
 	else:
 		i += 1
 		Global.next_page_key = page["nextPageToken"] #Set the next_page_key to it
-	#	Global.prev_page_key = Global.curr_page_key #Then set the 
-	#	Global.curr_page_key = Global.next_page_key
 		await Global.next_page() #and call the global version of this function
 		request_page() #then loop back into request page
 
 func shows_over():
+	'''
+	Might not exactly work as intended anymore now that we have a statemachine BUT
+	meant to hide the loading screen, show the display screen, and get the stat screen running
+	'''
 	#$"Display Screen/End Message".show()
 	#await get_tree().create_timer(1.0).timeout
 	#$"Display Screen/End Message".hide()
@@ -295,7 +365,9 @@ func shows_over():
 	stats_screen.setup()
 
 func backstage_pass():
-	
+	'''
+	Handles transition to the stats screen
+	'''
 	if stats_screen.favs.size() > 1: #if you have tying favorites
 		transition_animations.video_call("Split 1") #call the split desicion 1 vote video
 		await transition_animations.transition_hiding #await the signal that tells the program the video is hiding the screen
@@ -328,29 +400,27 @@ func backstage_pass():
 	screen_tracking = [stats_screen, display_screen] #and update screen tracking as needed
 
 
-func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
-		if screen_tracking[0] == display_screen:
-			for char in Global.char_dict:
-				Global.char_dict[char] = [0, 0, 0]
-		screen_tracking[1].show()
-		screen_tracking[0].hide()
-		var temp = screen_tracking[1]
-		screen_tracking[1] = screen_tracking[0]
-		screen_tracking[0] = screen_tracking[1]
 
 #TEMPORARY FOR ARTIST CREDITS
 @onready var liscencing_and_credits_screen: Control = $"Liscencing and credits Screen"
 @onready var button: Button = $Button
 func _on_button_pressed() -> void:
+	'''
+	Handles the temporary Artist Credit button and scene switch
+	'''
 	liscencing_and_credits_screen.show()
 	playlist_post_screen.hide()
 	button.hide()
 	screen_tracking = [liscencing_and_credits_screen, playlist_post_screen]
 
-signal check_1_2(character_array)
+#signal check_1_2(character_array)
 
 func mic_check(song):
+	'''
+	Checks each character's icon container against the passed in song
+	to see if it is included in their songs, appending that icon to the chars array and sending that array
+	into the stats screen music_rep dict
+	'''
 	var chars = []
 	for child in icon_container.get_children():
 		if child is char_icon:
