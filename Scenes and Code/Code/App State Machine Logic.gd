@@ -135,15 +135,19 @@ func enter_state(new_state, old_state):
 			if prev_state == states.SAVED or prev_state == states.ENTRY:
 				for char in Global.char_dict:
 					Global.char_dict[char] = [0, 0, 0] #reset stats so we don't overwrite and stack
-				await parent.start_the_show()#not final code
+				parent.start_the_show()#not final code
+				await Global.scan_done
+			$"../Display Screen".scroll_container.scroll_vertical = 0
 			$"../Display Screen".show()
 		states.STATS:
 			if prev_state == states.RESULTS: 
 				await parent.backstage_pass() #not final code
+			$"../Stats Screen".stats_screen_proper.scroll_vertical = 0
 			$"../Stats Screen".show() #Show the stats screen
 		states.COMPOSERS:
-			pass
+			$"../Stats Screen".fav_composers_screen.scroll_vertical = 0
 		states.ARTISTS:
+			$"../Liscencing and credits Screen".scroll_container.scroll_vertical = 0
 			$"../Liscencing and credits Screen".show() #Show the artist screen
 		states.LEGAL:
 			$"../Legal Stuffs".show() #Show Legal Screen

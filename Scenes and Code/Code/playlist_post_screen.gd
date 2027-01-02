@@ -28,15 +28,11 @@ func _on_button_pressed() -> void: #called when the button is pressed
 		var playlist_id_start = playlist_entry.text.find("list=") + 5 #find the tag showing where the playlist id is
 		#print(playlist_entry.text.substr(playlist_id_start))
 		if playlist_entry.text.contains("&"): #If it contains the tracker info
-			Global.playlist_id = playlist_entry.text.substr(playlist_id_start, playlist_entry.text.find("&")) #remove it and add it to the playlist
+			Global.playlist_id = playlist_entry.text.substr(playlist_id_start, playlist_entry.text.find("&si=")) #remove it and add it to the playlist
 		else: #otherwise
 			Global.playlist_id = playlist_entry.text.substr(playlist_id_start) #add it to the playlist
 		
-		Global.save_playlists(playlist_entry.text) #Save the entered playlist to the save file
-		
-		#print(Global.load_playlists())
-		
-		#await icon_transed
+		Global.save_playlists(playlist_entry.text.substr(0, playlist_entry.text.find("&si="))) #Save the entered playlist to the save file
 		
 		new_screen.emit(3) #emit the signal that the button was pressed
 	else:

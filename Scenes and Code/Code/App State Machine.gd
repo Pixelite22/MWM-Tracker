@@ -1,6 +1,6 @@
 extends Node
 class_name StateMachine
-
+ 
 var state = null: set = set_state
 var prev_state = null
 var states = {}

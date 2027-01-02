@@ -1,6 +1,7 @@
 extends Control
 
 signal new_screen(new_state)
+@onready var scroll_container: ScrollContainer = $ScrollContainer
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

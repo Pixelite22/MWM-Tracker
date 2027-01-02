@@ -51,12 +51,14 @@ func start_the_show():
 	loading_screen.show() #show the display screen
 	loading_screen.curr_state = loading_screen.load_states.values().pick_random()
 	loading_screen.load_screen()
-	screen_tracking = [display_screen, playlist_post_screen]
+#	screen_tracking = [display_screen, playlist_post_screen]
 	icon_container.song_reset()
 	#print("Link for debug: " + Global.link) #print the link for debug
 	Global.set_playlist() #builds the starting link to the webpage we need to pull the info from
 	
 	request_page() #Call the request page func
+	
+	return
 
 func load_em_and_show_em():
 	'''
@@ -73,6 +75,8 @@ func load_em_and_show_em():
 			button.queue_free() #delete it
 	await Global.load_playlists() #wait for the playlist to stop loading
 	saved_playlist_screen.release_da_buttons() #sort_em_out(Global.playlist_dict) #start the sorting function on the loaded playlist 
+	
+	return
 
 var last_link
 func request_page():
@@ -403,14 +407,12 @@ func backstage_pass():
 
 #TEMPORARY FOR ARTIST CREDITS
 @onready var liscencing_and_credits_screen: Control = $"Liscencing and credits Screen"
-@onready var button: Button = $Button
 func _on_button_pressed() -> void:
 	'''
 	Handles the temporary Artist Credit button and scene switch
 	'''
 	liscencing_and_credits_screen.show()
 	playlist_post_screen.hide()
-	button.hide()
 	screen_tracking = [liscencing_and_credits_screen, playlist_post_screen]
 
 #signal check_1_2(character_array)

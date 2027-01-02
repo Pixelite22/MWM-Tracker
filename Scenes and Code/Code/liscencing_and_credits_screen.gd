@@ -206,11 +206,13 @@ var other_art_cred_dict = {
 	"Speed_Wielder" : [ #2... or like 6?
 		"All 5 versions of the Split Desicion Animations",
 		"Mashup Week Megamix Logo (Used as Misc. Nameplate)",
-		"Full Bracket Design"
+		"Bracket Design",
+		"Background Image (also from Full Bracket)"
 	],
 	"Rose Shrimp" : [ #1
 		"Lemon Demon (Pulled from Take Back The Hall Pt. 5 and was used in the Misc. Stock Icon)",
-		"Full Bracket Design"
+		"Bracket Design",
+		"Background Image (also from Full Bracket)"
 	],
 	"EvKem" : [ #1
 		"Manbo! (Pulled from Super Samba RPG and was Used in the Misc. Stock Icon)"
@@ -218,6 +220,9 @@ var other_art_cred_dict = {
 	"autumn.left" : [ #1
 		"Cici Running Animation"
 	],
+	#"Dylan Espada" : [
+	#	"App Boot-Up logo editing editing using the Godot logo and Essence of Week logo"
+	#],
 	"???" : [ #2 but stays at end
 		"Character Nameplates",
 		"Background Image (Pulled from Bracket Winners Round 2 which credits practically everyone on the art team)"
@@ -237,7 +242,7 @@ var artist_cred_link = {
 	"cinnamonspiders" : "https://x.com/CinnaSpiders",
 	"crackfrost" : "https://linktr.ee/crackfrost",
 	"fenzofrfr" : "https://bsky.app/profile/did:plc:kfmvsd7co2otnkpggbtzzl6n",
-	"speed_wielder" : "", #https://bsky.app/profile/did:plc:vdcvyaj4ixhnl3fi37ny74wv or https://x.com/Speed_Wielder
+	"speed_wielder" : "https://bsky.app/profile/did:plc:vdcvyaj4ixhnl3fi37ny74wv", # or https://x.com/Speed_Wielder
 	"teleportato" : "https://x.com/telepotato",
 	"lazerchicken" : "https://x.com/LazerChickenX",
 	"redheartpink" : "https://discord.com/channels/812489856038862888/823642849962491914/1532831615498059967",
@@ -252,9 +257,11 @@ var artist_cred_link = {
 	"autumn.left" : "https://x.com/_autumn_left",
 	"???" : "N/A",
 	"anonymous" : "N/A",
+	#"dylanespada" : "N/A",
 }
 
 @onready var artist_credits_screen: Control = $"Artist Credits Screen"
+@onready var scroll_container: ScrollContainer = $"Artist Credits Screen/ScrollContainer"
 @onready var art_box_container: VBoxContainer = $"Artist Credits Screen/ScrollContainer/VBoxContainer"
 @onready var full_art_credits: Label = $"Artist Credits Screen/ScrollContainer/VBoxContainer/Full Art Credits"
 @onready var stock_icon_credits: Label = $"Artist Credits Screen/ScrollContainer/VBoxContainer/Stock Icon Credits"
@@ -288,6 +295,7 @@ func create_new_credit(artist : String, type : String):
 	var placement : int #integer to assign order
 #	musician_label.autowrap_mode = 2
 	#Set up musician credit font styles
+	print(artist + " trying to be sorted")
 	artist_link.add_theme_color_override("font_outline_color", Color.BLACK)
 	artist_link.add_theme_constant_override("outline_size", 10)
 	artist_link.add_theme_font_size_override("font_size", 36)
@@ -323,6 +331,7 @@ func create_new_credit(artist : String, type : String):
 			"Other":
 				if artist in other_art_cred_dict.keys():
 					for art in other_art_cred_dict[artist]:
+						print(artist + " from other was found")
 						arts +=  " - " + art + "\n"
 					arts = arts.rstrip("\n") 
 					#print("They did: " + arts)
